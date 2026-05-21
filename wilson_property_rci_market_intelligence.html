@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wilson Property RCI | Market Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Unbounded:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#051F40;--blue:#3C64B1;--pink:#E86A8D;
+  --cream:#FCCD97;--green:#7EE459;--bg:#eef1f8;
+  --white:#fff;--text:#051F40;--muted:#6b7a92;
+  --border:#dde3f0;--card:#fff;
+  --light-blue:#D2D9EB;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.55;}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.topbar{background:var(--white);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+.topbar-logo svg{height:22px;width:auto;display:block;}
+.pill-tag{background:var(--pink);color:var(--white);font-family:'Unbounded',sans-serif;font-size:7.5px;font-weight:600;letter-spacing:.1em;padding:4px 11px;border-radius:999px;text-transform:uppercase;}
+.hero{background:var(--navy);padding:22px 14px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(232,106,141,.22) 0%,transparent 70%);top:-100px;right:-60px;pointer-events:none;}
+.hero-eye{font-family:'Unbounded',sans-serif;font-size:7px;font-weight:600;color:var(--pink);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:7px;}
+.hero-eye::before{content:'';width:5px;height:5px;background:var(--pink);border-radius:50%;}
+.hero-name{font-family:'DM Serif Display',serif;font-size:30px;color:var(--white);line-height:1.05;margin-bottom:3px;}
+.hero-sub{font-size:13.5px;color:rgba(255,255,255,.45);font-weight:300;margin-bottom:3px;}
+.hero-sub span{color:var(--pink);}
+.hero-tag{font-size:10.5px;color:rgba(255,255,255,.28);font-style:italic;font-weight:300;margin-bottom:16px;}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.06);}
+.hs{background:rgba(255,255,255,.05);padding:12px 11px;}
+.hs.ft{background:rgba(232,106,141,.18);}
+.hs-l{font-family:'Unbounded',sans-serif;font-size:6px;font-weight:600;color:rgba(255,255,255,.32);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.hs-v{font-family:'DM Serif Display',serif;font-size:24px;color:var(--white);line-height:1;}
+.hs.ft .hs-v{color:var(--pink);}
+.hs-n{font-size:9px;color:rgba(255,255,255,.22);margin-top:2px;font-weight:300;}
+.sec{padding:16px 14px;}
+.sec+.sec{padding-top:0;}
+.sec-eye{font-family:'Unbounded',sans-serif;font-size:7px;font-weight:600;color:var(--pink);letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px;}
+.sec-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--navy);margin-bottom:12px;line-height:1.15;}
+.dc{background:var(--card);border-radius:10px;border:1px solid var(--border);overflow:hidden;margin-bottom:10px;}
+.p-top{padding:12px 12px;display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);}
+.av{width:40px;height:40px;border-radius:50%;background:#fce8ee;border:2px solid var(--pink);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;color:var(--pink);flex-shrink:0;}
+.av.blue{border-color:var(--blue);background:#e8eef8;color:var(--blue);}
+.av.navy{border-color:var(--navy);background:#e0e5ee;color:var(--navy);}
+.av.green{border-color:#2e7a14;background:#e8f5e2;color:#2e7a14;}
+.p-name{font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);line-height:1.05;margin-bottom:2px;}
+.p-role{font-family:'Unbounded',sans-serif;font-size:6px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:4px;}
+.p-meta{font-size:10.5px;color:var(--muted);font-weight:300;line-height:1.5;}
+.p-meta b{color:var(--text);font-weight:600;}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;}
+.pg{padding:9px 12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.pg:nth-child(even){border-right:none;}
+.pg:nth-last-child(-n+2){border-bottom:none;}
+.pg-l{font-size:9px;color:var(--muted);font-weight:300;margin-bottom:2px;}
+.pg-v{font-size:15px;font-weight:600;color:var(--navy);}
+.rtags{padding:9px 12px;display:flex;flex-wrap:wrap;gap:5px;border-top:1px solid var(--border);}
+.rt{background:var(--light-blue);border-radius:999px;font-size:9.5px;padding:3px 9px;color:var(--navy);}
+.rt b{font-weight:600;}
+.sup{background:var(--card);border-radius:9px;border:1px solid var(--border);padding:11px 12px;display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.sup-name{font-size:14.5px;font-weight:600;color:var(--navy);}
+.sup-role{font-size:10.5px;color:var(--muted);font-weight:300;}
+.sup-note{font-size:10px;color:var(--muted);font-style:italic;margin-top:2px;line-height:1.5;}
+.sup-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;}
+.gc{background:var(--card);border-radius:9px;padding:11px;border:1px solid var(--border);}
+.gc.acc{background:var(--pink);border-color:var(--pink);}
+.gc.soft{background:#fce8ee;border-color:#f4a8c0;}
+.gc.bl{background:var(--blue);border-color:var(--blue);}
+.gc.gr{background:#e8f5e2;border-color:#b8ddb0;}
+.gc-l{font-family:'Unbounded',sans-serif;font-size:6.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.gc.acc .gc-l,.gc.bl .gc-l{color:rgba(255,255,255,.7);}
+.gc.soft .gc-l{color:#8a1a3a;}
+.gc.gr .gc-l{color:#2e7a14;}
+.gc-v{font-family:'DM Serif Display',serif;font-size:20px;color:var(--navy);line-height:1;margin-bottom:2px;}
+.gc.acc .gc-v,.gc.bl .gc-v{color:var(--white);}
+.gc.soft .gc-v{color:#6e0f2b;}
+.gc.gr .gc-v{color:#1a5c0a;}
+.gc-s{font-size:10px;color:var(--muted);font-weight:300;line-height:1.35;}
+.gc.acc .gc-s,.gc.bl .gc-s{color:rgba(255,255,255,.65);}
+.gc.soft .gc-s{color:#8a1a3a;}
+.gc.gr .gc-s{color:#2e7a14;}
+.delta{display:inline-block;font-size:9px;font-weight:600;padding:2px 6px;border-radius:999px;margin-top:3px;}
+.dg{background:rgba(126,228,89,.18);color:#2e7a14;}
+.dp{background:rgba(255,255,255,.25);color:var(--white);}
+.gc.soft .dp{background:rgba(232,106,141,.15);color:#8a1a3a;}
+.da{background:rgba(5,31,64,.08);color:var(--navy);}
+.tw{background:var(--card);border-radius:10px;border:1px solid var(--border);overflow:hidden;margin-bottom:10px;display:block;position:relative;}
+.ts{display:block;width:100%;overflow-x:scroll;-webkit-overflow-scrolling:touch;overflow-y:visible;}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px;table-layout:auto;}
+th{background:var(--light-blue);padding:8px 11px;text-align:left;font-family:'Unbounded',sans-serif;font-size:8.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);border-bottom:1px solid var(--border);white-space:nowrap;}
+td{padding:10px 11px;border-bottom:1px solid #e8ecf5;color:var(--text);white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+tr.yr td{background:#fce8ee;color:#6e0f2b;font-weight:500;}
+.yb{background:var(--pink);color:var(--white);font-family:'Unbounded',sans-serif;font-size:6px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:999px;text-transform:uppercase;margin-left:5px;vertical-align:middle;}
+.tb{font-size:9px;font-weight:600;padding:2px 7px;border-radius:999px;}
+.tf{background:var(--light-blue);color:var(--navy);}
+.ti{background:#faeeda;color:#7a4a00;}
+.scroll-hint{font-size:9px;color:var(--muted);font-weight:300;text-align:center;padding:5px 10px 4px;font-style:italic;background:var(--bg);border-bottom:1px solid var(--border);}
+.vs{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.vc{background:var(--card);border-radius:9px;border:1px solid var(--border);overflow:hidden;}
+.vh{padding:10px 12px;border-bottom:1px solid var(--border);}
+.vh-t{font-family:'Unbounded',sans-serif;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+.vh-t.pk{color:var(--pink);}
+.vh-t.bl{color:var(--blue);}
+.vr{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:.5px solid #e8ecf5;}
+.vr:last-child{border-bottom:none;}
+.vm{color:var(--muted);font-weight:300;font-size:13.5px;}
+.vv{font-weight:600;color:var(--navy);font-size:14px;}
+.ic{background:var(--blue);border-radius:10px;overflow:hidden;margin-bottom:10px;}
+.ic-head{padding:10px 12px 9px;border-bottom:1px solid rgba(255,255,255,.15);display:flex;align-items:center;gap:8px;}
+.ic-badge{background:var(--pink);color:var(--white);font-family:'Unbounded',sans-serif;font-size:6.5px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap;}
+.ic-sub{font-size:10px;color:rgba(255,255,255,.45);font-weight:300;}
+.ic-intro{font-size:14px;color:rgba(255,255,255,.85);font-weight:300;line-height:1.6;padding:10px 12px 0;}
+.ic-pillars{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;}
+.pl{border-radius:8px;padding:10px 12px;border-left:3px solid transparent;}
+.pl.ua{background:rgba(255,255,255,.12);border-left-color:var(--pink);}
+.pl.sb{background:rgba(255,255,255,.08);border-left-color:var(--cream);}
+.pl.lf{background:rgba(126,228,89,.15);border-left-color:var(--green);}
+.pl-lbl{font-family:'Unbounded',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;position:relative;}
+.pl.ua .pl-lbl{color:var(--pink);}
+.pl.sb .pl-lbl{color:var(--cream);}
+.pl.lf .pl-lbl{color:var(--green);}
+.pl-lbl .info-dot{width:13px;height:13px;border-radius:50%;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;flex-shrink:0;opacity:.7;}
+.tooltip-overlay{display:none;position:fixed;inset:0;background:rgba(5,31,64,.55);z-index:200;align-items:center;justify-content:center;padding:20px;}
+.tooltip-overlay.active{display:flex;}
+.tooltip-box{background:var(--white);border-radius:14px;padding:24px 20px;max-width:320px;width:100%;position:relative;box-shadow:0 20px 60px rgba(5,31,64,.3);}
+.tooltip-close{position:absolute;top:14px;right:16px;font-size:18px;color:var(--muted);cursor:pointer;line-height:1;background:none;border:none;padding:0;}
+.tooltip-close:hover{color:var(--navy);}
+.tooltip-label{font-family:'Unbounded',sans-serif;font-size:7px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
+.tooltip-label.ua{color:var(--pink);}
+.tooltip-label.sb{color:var(--blue);}
+.tooltip-label.lf{color:#2e7a14;}
+.tooltip-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--navy);margin-bottom:10px;line-height:1.2;}
+.tooltip-body{font-size:14.5px;color:var(--muted);font-weight:300;line-height:1.65;}
+.pl-txt{font-size:13.5px;color:rgba(255,255,255,.82);font-weight:300;line-height:1.58;}
+.strengths-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.strength-card{background:var(--card);border-radius:10px;border:1px solid var(--border);overflow:hidden;}
+.strength-card-inner{padding:13px 12px;}
+.strength-icon{font-size:18px;margin-bottom:7px;display:block;}
+.strength-title{font-family:'DM Serif Display',serif;font-size:16px;color:var(--navy);margin-bottom:5px;line-height:1.2;}
+.strength-body{font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.6;}
+.strength-card.featured-blue{background:var(--blue);border-color:var(--blue);}
+.strength-card.featured-blue .strength-title{color:var(--white);}
+.strength-card.featured-blue .strength-body{color:rgba(255,255,255,.82);}
+.strength-tag{display:inline-block;margin-top:7px;font-family:'Unbounded',sans-serif;font-size:6.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(5,31,64,.07);color:var(--muted);}
+.strength-tag-grey{display:inline-block;margin-top:7px;font-family:'Unbounded',sans-serif;font-size:6.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;}
+.strength-card.featured-blue .strength-tag-grey{background:rgba(255,255,255,.15);color:rgba(255,255,255,.6);}
+.team-chips{display:flex;flex-direction:column;gap:5px;margin-top:8px;}
+.tw-chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;font-size:10.5px;color:var(--white);font-weight:300;display:inline-block;width:fit-content;}
+.tw-chip b{font-weight:600;}
+.rec{background:var(--card);border-radius:10px;border:1px solid var(--border);overflow:hidden;margin-bottom:10px;}
+.rec-head{background:var(--blue);padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.rec-badge{font-family:'Unbounded',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--white);padding:3px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;white-space:nowrap;}
+.rec-head-title{font-size:13px;color:rgba(255,255,255,.6);font-weight:300;}
+.rec-intro{font-size:14px;color:var(--muted);font-weight:300;line-height:1.6;padding:12px 14px 0;}
+.rec-items{padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;}
+.ri{border-radius:8px;padding:11px 12px;border:1px solid var(--border);background:#f4f7fc;}
+.ri-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.ri-num{width:20px;height:20px;border-radius:50%;background:var(--pink);color:var(--white);font-family:'Unbounded',sans-serif;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ri-title{font-family:'DM Serif Display',serif;font-size:16px;color:var(--navy);line-height:1.1;}
+.ri-body{font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.58;}
+.ri-tag{display:inline-block;margin-top:6px;font-family:'Unbounded',sans-serif;font-size:6.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;}
+.ri-tag.brand{background:#fce8ee;color:#8a1a3a;}
+.ri-tag.dom{background:var(--light-blue);color:var(--navy);}
+.ri-tag.scale{background:rgba(126,228,89,.15);color:#2e7a14;}
+.div{height:1px;background:var(--border);margin:0 14px;}
+.opp{background:var(--navy);border-radius:14px;overflow:hidden;margin-bottom:24px;}
+.opp-stripe{height:4px;background:linear-gradient(90deg,var(--pink) 0%,var(--blue) 50%,var(--green) 100%);}
+.opp-in{padding:24px 16px;}
+.opp-eye{font-family:'Unbounded',sans-serif;font-size:7.5px;font-weight:600;color:var(--pink);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;}
+.opp-h{font-family:'DM Serif Display',serif;font-size:26px;color:var(--white);line-height:1.15;margin-bottom:12px;}
+.opp-b{font-size:14.5px;color:rgba(255,255,255,.65);line-height:1.75;font-weight:300;margin-bottom:22px;}
+.ctab{background:var(--pink);color:var(--white);text-decoration:none;font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;text-align:center;display:block;margin-bottom:10px;transition:opacity .2s;}
+.ctab:hover{opacity:.88;}
+.ctag{color:rgba(255,255,255,.45);text-decoration:none;font-size:14px;text-align:center;display:block;}
+.ctag:hover{color:rgba(255,255,255,.8);}
+footer{background:var(--white);padding:20px 16px;border-top:3px solid var(--pink);}
+.footer-inner{display:flex;flex-direction:column;gap:16px;}
+.footer-logo svg{height:28px;width:auto;display:block;}
+.footer-tagline{font-size:10px;color:var(--muted);font-weight:300;font-family:'Unbounded',sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+.footer-divider{height:1px;background:var(--border);}
+.footer-contact{display:flex;flex-direction:column;gap:4px;}
+.footer-name{font-family:'DM Serif Display',serif;font-size:16px;color:var(--navy);}
+.footer-title{font-family:'Unbounded',sans-serif;font-size:6.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:5px;}
+.footer-links{display:flex;flex-direction:column;gap:4px;}
+.footer-link{font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:300;display:flex;align-items:center;gap:6px;}
+.footer-link:hover{color:var(--pink);}
+.footer-link-icon{width:14px;height:14px;background:var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:7px;color:var(--white);}
+@media(min-width:768px){
+  .hero{padding:56px 48px 48px;}
+  .hero-name{font-size:46px;}
+  .hero-stats{grid-template-columns:repeat(4,1fr);}
+  .hs{padding:22px;}
+  .hs-v{font-size:28px;}
+  .sec{padding:40px 48px;}
+  .sec+.sec{padding-top:0;}
+  .sec-title{font-size:28px;}
+  .topbar{padding:13px 48px;}
+  .gg{grid-template-columns:repeat(4,1fr);gap:14px;}
+  .vs{flex-direction:row;}
+  .vc{flex:1;}
+  .strengths-grid{flex-direction:row;}
+  .strength-card{flex:1;}
+  .sup-grid{grid-template-columns:1fr 1fr;}
+  .opp-in{padding:44px 48px;}
+  .opp-h{font-size:32px;}
+  .ctab{display:inline-block;margin-bottom:0;}
+  .ctag{display:inline-block;margin-left:20px;}
+  .div{margin:0 48px;}
+  footer{padding:28px 48px;}
+  .footer-inner{flex-direction:row;align-items:flex-start;justify-content:space-between;}
+  .footer-divider{display:none;}
+  table{min-width:auto;}
+  .rec-items{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+}
+@media print{.reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo"><svg width="514" height="118" viewBox="0 0 514 118" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M512.785 30.0918C513.159 30.0918 513.533 30.0918 514 30.0918C513.159 32.1477 512.411 34.1102 511.57 36.0727C503.346 56.0714 495.216 76.1635 486.899 96.1622C484.095 102.891 479.796 108.778 473.629 112.984C469.423 115.881 464.751 117.376 459.704 117.75C456.153 117.936 452.695 117.843 449.238 117.002C449.144 117.002 448.957 116.908 448.771 116.815C448.771 111.582 448.771 106.348 448.771 100.928C449.518 101.022 450.266 101.209 451.013 101.302C454.658 101.676 458.303 101.582 461.76 100.368C465.779 98.8723 467.835 95.6015 469.33 91.77C469.517 91.3962 469.236 90.8354 469.05 90.3682C462.695 75.4159 456.434 60.4636 450.079 45.4179C448.116 40.7453 446.154 36.0727 444.191 31.4001C444.004 31.0263 443.911 30.6525 443.724 30.1852C444.191 30.1852 444.472 30.0918 444.846 30.0918C450.733 30.0918 456.62 30.0918 462.508 30.0918C463.442 30.0918 463.723 30.4656 464.003 31.2132C469.05 43.9226 474.189 56.6321 479.329 69.2481C479.423 69.5284 479.516 69.7153 479.703 70.1826C479.89 69.6219 480.077 69.2481 480.264 68.8743C484.936 56.3517 489.515 43.7357 494.188 31.2132C494.468 30.3721 494.842 30.0918 495.777 30.0918C501.384 30.0918 507.084 30.0918 512.785 30.0918Z" fill="#3C64B1"/><path d="M445.033 54.2958C445.033 66.8183 445.033 79.2474 445.033 91.77C445.033 91.9569 445.033 92.1438 445.033 92.5176C438.771 92.5176 432.603 92.5176 426.249 92.5176C426.249 92.0503 426.155 91.5831 426.155 91.0223C426.155 79.995 426.249 68.8743 426.062 57.847C426.062 55.5107 425.688 52.9875 424.94 50.7446C423.352 46.1655 419.52 44.0161 414.661 44.0161C408.867 44.0161 405.222 48.128 404.381 52.9875C404.007 55.1369 403.727 57.3797 403.727 59.6225C403.633 70.0891 403.727 80.6492 403.727 91.1158C403.727 91.5831 403.727 91.9569 403.727 92.5176C403.26 92.5176 402.886 92.611 402.512 92.611C397.092 92.611 391.578 92.611 386.158 92.611C385.223 92.611 384.85 92.4241 384.85 91.3961C384.85 71.3975 384.85 51.4923 384.85 31.4936C384.85 30.4656 385.223 30.0918 386.251 30.1852C391.672 30.1852 397.092 30.1852 402.512 30.1852C403.54 30.1852 403.82 30.5591 403.727 31.4936C403.633 34.1102 403.54 36.8203 403.54 39.437C403.54 39.8108 403.54 40.1846 403.54 40.5584C403.633 40.5584 403.727 40.5584 403.82 40.6518C404.194 39.9042 404.474 39.1566 404.942 38.5025C408.493 32.4281 413.913 29.3442 420.829 29.0638C431.015 28.5031 439.519 34.1102 443.164 43.6423C444.565 46.9131 445.033 50.5577 445.033 54.2958Z" fill="#3C64B1"/><path d="M378.775 58.8758C379.243 65.5109 377.934 71.6787 374.757 77.4727C372.421 81.5846 369.337 85.1358 365.412 87.8459C360.552 91.3036 355.225 93.3595 349.431 94.1071C347.936 94.294 346.441 94.294 344.572 94.3875C334.573 94.2006 325.695 90.7429 318.686 82.8929C314.387 78.0334 311.677 72.3329 310.929 65.8847C309.714 55.9788 312.051 47.0074 318.966 39.4379C323.919 33.9242 330.087 30.373 337.376 28.9712C342.983 27.8498 348.684 27.8498 354.197 29.345C362.421 31.5879 369.056 36.2605 373.729 43.4563C376.719 48.1289 378.401 53.2687 378.775 58.8758ZM357.655 70.7442C360.552 64.5764 360.646 58.3151 357.655 52.1473C356.534 49.811 354.852 47.7551 352.515 46.3533C349.058 44.2973 345.32 43.8301 341.395 44.5777C339.058 45.045 336.909 46.0729 335.133 47.7551C331.395 51.3997 329.807 55.8853 329.713 61.5859C329.807 62.2401 329.807 63.455 329.993 64.6698C330.928 71.2115 335.414 77.5662 343.077 78.3138C348.964 79.0614 355.132 76.0709 357.655 70.7442Z" fill="#3C64B1"/><path d="M305.322 54.4825C305.416 66.8181 305.322 79.2472 305.322 91.5828C305.322 91.8632 305.322 92.1435 305.322 92.4239C299.061 92.4239 292.893 92.4239 286.538 92.4239C286.538 91.9566 286.538 91.4894 286.538 91.0221C286.538 79.9013 286.538 68.7806 286.538 57.5664C286.538 54.8563 286.258 52.1462 285.137 49.623C283.361 45.698 280.371 43.829 276.165 43.829C271.96 43.829 268.783 45.698 266.914 49.4361C265.605 52.1462 265.231 55.0432 265.231 58.0336C265.231 68.9675 265.231 79.8079 265.231 90.7418C265.231 91.209 265.231 91.6763 265.231 92.237C258.97 92.237 252.709 92.237 246.354 92.237C246.354 91.7697 246.354 91.3024 246.354 90.9286C246.354 79.621 246.354 68.2199 246.354 56.9122C246.354 53.7348 245.887 50.7444 244.018 48.0343C241.775 44.7635 238.598 43.7355 234.953 43.829C228.598 43.9224 225.141 48.5016 224.393 54.389C224.206 55.7908 224.113 57.1926 224.113 58.5944C224.113 69.3413 224.113 80.0883 224.113 90.8352C224.113 91.3025 224.113 91.7697 224.113 92.4239C217.758 92.4239 211.59 92.4239 205.329 92.4239C205.329 71.6776 205.329 50.9313 205.329 30.0916C211.497 30.0916 217.758 30.0916 224.019 30.0916C224.019 33.6427 224.019 37.1939 224.019 40.8385C227.851 32.5213 234.299 28.4094 243.457 28.8767C252.429 29.3439 258.783 33.9231 262.708 41.773C263.83 39.8105 264.671 37.9415 265.886 36.1659C268.783 32.1475 272.894 29.9981 277.754 29.157C282.146 28.4094 286.445 28.6898 290.65 30.185C295.043 31.7737 298.5 34.6707 301.023 38.5956C304.294 43.5486 305.322 48.8753 305.322 54.4825Z" fill="#3C64B1"/><path d="M188.227 0C195.142 0 199.815 5.32675 199.628 11.6815C199.722 18.0362 194.956 23.0826 188.134 22.9891C181.498 22.8957 176.732 18.1296 176.732 11.588C176.732 5.04639 181.592 0 188.227 0Z" fill="#3C64B1"/><path d="M197.572 30.0918C197.572 50.8381 197.572 71.5844 197.572 92.4241C191.311 92.4241 185.05 92.4241 178.788 92.4241C178.788 71.5844 178.788 50.8381 178.788 30.0918C185.05 30.0918 191.311 30.0918 197.572 30.0918Z" fill="#3C64B1"/><path d="M173.181 29.9975C173.181 34.9504 173.181 39.8099 173.181 44.7629C168.883 44.7629 164.584 44.7629 160.192 44.7629C160.192 45.1367 160.098 45.3236 160.098 45.6039C160.098 53.4539 160.098 61.3038 160.192 69.0603C160.192 73.6395 163.089 76.5365 167.761 76.6299C169.35 76.6299 170.939 76.5365 172.808 76.443C172.808 81.4894 172.808 86.4423 172.808 91.3953C172.808 91.6756 172.434 92.1429 172.153 92.1429C166.546 93.0774 160.939 93.6382 155.426 91.6757C149.258 89.5263 145.052 85.4144 142.903 79.1531C141.782 75.7889 141.501 72.3312 141.501 68.78C141.501 61.2104 141.501 53.6408 141.501 46.1646C141.501 45.6974 141.501 45.3236 141.501 44.6694C138.044 44.6694 134.586 44.6694 131.128 44.6694C131.128 39.623 131.128 34.857 131.128 29.904C134.586 29.904 137.95 29.904 141.501 29.904C141.501 24.9511 141.501 20.0916 141.501 15.1387C147.763 15.1387 153.93 15.1387 160.098 15.1387C160.098 19.9982 160.098 24.8576 160.098 29.8106C164.49 29.9975 168.789 29.9975 173.181 29.9975Z" fill="#3C64B1"/><path d="M128.418 54.295C128.511 66.7241 128.418 79.1532 128.418 91.6757C128.418 91.9561 128.418 92.143 128.324 92.5168C122.157 92.5168 115.895 92.5168 109.634 92.5168C109.634 91.9561 109.541 91.4888 109.541 90.9281C109.541 79.9008 109.541 68.967 109.541 58.0331C109.541 55.6034 109.447 53.0801 108.513 50.7438C106.644 46.2582 103.092 44.1088 98.233 44.1088C92.439 44.1088 88.8878 48.0338 87.9533 52.8933C87.486 55.0426 87.2991 57.192 87.2991 59.4349C87.2057 70.0884 87.2991 80.6484 87.2991 91.3019C87.2991 91.7692 87.2991 92.143 87.2991 92.6103C86.8319 92.6103 86.5515 92.7037 86.2712 92.7037C80.7575 92.7037 75.2439 92.7037 69.6368 92.7037C68.7022 92.7037 68.4219 92.4233 68.4219 91.4888C68.4219 71.4901 68.4219 51.4915 68.4219 31.4928C68.4219 30.4648 68.7957 30.1845 69.7302 30.1845C75.1504 30.1845 80.5706 30.1845 85.9908 30.1845C87.1122 30.1845 87.2991 30.5583 87.2991 31.5862C87.2057 34.2029 87.1122 36.8196 87.1122 39.4362C87.1122 39.81 87.1122 40.1838 87.1122 40.5576C87.2057 40.5576 87.2991 40.5576 87.3926 40.5576C87.7664 39.81 88.1402 39.0624 88.514 38.3148C92.9062 31.0255 100.195 27.8482 109.167 29.1565C118.886 30.6517 125.895 37.4737 127.764 47.1927C128.138 49.529 128.324 51.9587 128.418 54.295Z" fill="#3C64B1"/><path d="M65.338 77.9381C65.2446 79.0595 65.1511 80.181 65.0577 81.2089C64.8708 84.1994 64.7773 87.1898 64.4969 90.1803C64.4969 90.5541 64.1231 91.2083 63.8428 91.3017C60.6654 92.3297 57.3946 93.2642 53.9369 92.8904C49.0774 92.4231 45.6197 89.9 43.6572 85.5077C42.9096 83.919 42.4423 82.2369 41.7882 80.4613C41.5078 80.9286 41.3209 81.1155 41.134 81.3959C38.8912 86.6292 34.8727 89.9 29.6394 91.6755C22.9109 94.0118 16.0889 94.0118 9.45385 91.3017C1.51045 88.0309 -0.919296 80.7417 0.295577 73.5459C1.23009 68.0323 4.59436 64.2007 9.26695 61.3972C13.0985 59.0609 17.3973 57.6591 21.7895 57.0984C26.7424 56.5377 31.6954 56.1639 36.6483 55.6966C37.209 55.6032 37.8632 55.6032 38.4239 55.5097C38.7043 55.4162 39.0781 55.1359 39.0781 54.8556C39.1715 52.052 38.7977 49.3419 37.209 46.9122C34.9662 43.4544 29.4525 42.6134 25.9948 44.0151C22.5371 45.4169 20.855 48.0336 20.4812 51.6782C20.3877 52.2389 20.3877 52.6127 19.6401 52.6127C13.9395 52.5192 8.14553 52.4258 2.44497 52.4258C2.35152 52.4258 2.25806 52.3323 2.07116 52.3323C1.88426 49.9961 2.44497 47.7532 3.19258 45.6038C5.62233 38.7818 10.3884 34.0158 16.8365 31.0254C22.1633 28.5956 27.7704 28.0349 33.6579 28.5021C39.1715 28.9694 44.3114 30.5581 48.7971 34.0158C54.778 38.6884 57.4881 45.0431 57.675 52.4258C57.8619 58.0329 57.675 63.7335 57.7684 69.3406C57.7684 70.9293 57.8619 72.6114 58.3291 74.2001C59.4506 78.2185 61.2261 78.4054 63.8428 77.9381C64.4035 77.9381 64.7773 77.9381 65.338 77.9381ZM36.368 77.0036C38.9846 73.6393 39.5453 69.8078 39.1715 65.6025C38.5174 65.6025 37.9566 65.5091 37.3959 65.6025C34.4989 65.8829 31.5085 66.1632 28.6115 66.537C25.7145 66.9108 23.0044 67.8453 20.855 69.9947C18.0514 72.8917 18.5187 78.3119 21.9764 80.2744C23.2847 81.022 24.8734 81.3024 26.3686 81.3959C30.4805 81.6762 33.7513 80.181 36.368 77.0036Z" fill="#3C64B1"/></svg></div>
+  <span class="pill-tag">Traralgon · Latrobe Valley · VIC · 2025 2026</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eye">Market Intelligence Report</div>
+  <div class="hero-name">Wilson Property RCI</div>
+  <div class="hero-sub">Independent · Traralgon VIC · <span>Latrobe Valley · Morwell · Churchill · Gippsland corridor</span></div>
+  <div class="hero-tag">"REIA Large Agency of the Year Finalist 2026 · REB Top 50 Sales Offices #43 Australia 2026 · RateMyAgent Agency of the Year Traralgon and Morwell 2026"</div>
+  <div class="hero-stats">
+    <div class="hs ft">
+      <div class="hs-l">Total office GCI</div>
+      <div class="hs-v">$22.7M</div>
+      <div class="hs-n">5 active sales agents</div>
+    </div>
+    <div class="hs">
+      <div class="hs-l">Median DOM</div>
+      <div class="hs-v">97</div>
+      <div class="hs-n">Days on market</div>
+    </div>
+    <div class="hs">
+      <div class="hs-l">Properties sold</div>
+      <div class="hs-v">458</div>
+      <div class="hs-n">Sales in 12 months</div>
+    </div>
+    <div class="hs">
+      <div class="hs-l">Agency median price</div>
+      <div class="hs-v">$540k</div>
+      <div class="hs-n">Verified · REA</div>
+    </div>
+  </div>
+</div>
+
+<!-- MOVEMENT 1: MIRROR -->
+<div class="sec reveal">
+  <div class="sec-eye">Movement 1 · Mirror</div>
+  <div class="sec-title">Ben Wilson and the Wilson Property team</div>
+
+  <div class="dc">
+    <div class="p-top">
+      <div class="av">BW</div>
+      <div>
+        <div class="p-name">Ben Wilson</div>
+        <div class="p-role">Director · Principal · 4th Generation Licensed Estate Agent</div>
+        <div class="p-meta"><b>33 years</b> experience · <b>1,372 agency reviews</b> at <b>5.0 ★</b><br>Wilson Property RCI · Traralgon VIC · Co-founder, operating since 1997</div>
+      </div>
+    </div>
+    <div class="p-grid">
+      <div class="pg"><div class="pg-l">Agency properties sold</div><div class="pg-v">458</div></div>
+      <div class="pg"><div class="pg-l">Agency median sold price</div><div class="pg-v">$540k</div></div>
+      <div class="pg"><div class="pg-l">Agency median DOM</div><div class="pg-v">97 days</div></div>
+      <div class="pg"><div class="pg-l">Agency total GCI</div><div class="pg-v">$22.7M</div></div>
+    </div>
+    <div class="rtags">
+      <span class="rt">Professional <b>(934)</b></span>
+      <span class="rt">Great communicator <b>(816)</b></span>
+      <span class="rt">Genuine <b>(804)</b></span>
+      <span class="rt">Reliable <b>(750)</b></span>
+      <span class="rt">Trustworthy <b>(648)</b></span>
+      <span class="rt">Great negotiator <b>(153)</b></span>
+      <span class="rt">Great marketer <b>(142)</b></span>
+      <span class="rt">REIA Finalist <b>2026</b></span>
+      <span class="rt">REB Top 50 <b>#43 Australia</b></span>
+    </div>
+  </div>
+
+  <div class="sup-grid">
+    <div class="sup">
+      <div class="av blue">MJ</div>
+      <div>
+        <div class="sup-name">Matt Johnson</div>
+        <div class="sup-role">Licensed Estate Agent · 2025 REA Top Agent</div>
+        <div class="sup-note">$7.34M GCI · 272 sales · $540k median · 54 days DOM. The highest-volume individual agent in the Latrobe Valley. A lead generator operating at a scale well above any competitor in the region.</div>
+      </div>
+    </div>
+    <div class="sup">
+      <div class="av blue">MF</div>
+      <div>
+        <div class="sup-name">Matt Fava</div>
+        <div class="sup-role">Property Estate Agent · 278 REA reviews · 5.0 ★</div>
+        <div class="sup-note">$5.85M GCI · 219 sales · $535k median · 43 days DOM. One of the most reviewed agents in the Latrobe Valley. Consistent high-volume performer with a strong personal brand.</div>
+      </div>
+    </div>
+    <div class="sup">
+      <div class="av navy">BB</div>
+      <div>
+        <div class="sup-name">Ben Britten</div>
+        <div class="sup-role">Licensed Estate Agent · 163 REA reviews · 5.0 ★</div>
+        <div class="sup-note">$5.03M GCI · 202 sales · $498k median · 44 days DOM. A high-volume independent contributor with a strong review base and consistent delivery across the corridor.</div>
+      </div>
+    </div>
+    <div class="sup">
+      <div class="av navy">AW</div>
+      <div>
+        <div class="sup-name">Alan Whitty</div>
+        <div class="sup-role">Property Consultant · 2025 REA Top Agent · 143 REA reviews · 5.0 ★</div>
+        <div class="sup-note">$4.39M GCI · 162 sales · $543k median · 61 days DOM. Dual 2025 Top Agent recognition. A senior performer whose review volume and recognition signals long-term vendor trust built across decades.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size:11px;color:var(--muted);font-weight:300;padding:0 2px 4px;font-style:italic;">Also active: Sam Shaw (Sales Associate, $39k GCI) and 20+ property management, commercial and administrative team members across the Traralgon office.</div>
+</div>
+
+<div class="div"></div>
+
+<!-- MOVEMENT 1b: WHAT WE ADMIRE -->
+<div class="sec reveal">
+  <div class="sec-eye">Movement 1 · What we admire</div>
+  <div class="sec-title">What makes Wilson Property genuinely different</div>
+
+  <div class="strengths-grid">
+    <div class="strength-card featured-blue">
+      <div class="strength-card-inner">
+        <span class="strength-icon">★</span>
+        <div class="strength-title">The dominant independent in a market no franchise has cracked</div>
+        <div class="strength-body">Wilson Property's $22.7M GCI is more than double First National Latrobe, the nearest competitor at $10.1M. In 27 years of operation, no franchise arrival has displaced the business from the top of the Latrobe Valley market. That is not luck. It is the compounding result of community ties, consistent delivery and a review base (1,372 reviews at 5.0) that no competitor can manufacture quickly. The business has earned a structural advantage that is genuinely difficult to replicate.</div>
+        <div class="team-chips">
+          <span class="tw-chip">REIA National Large Agency Finalist <b>2026</b></span>
+          <span class="tw-chip">REB Top 50 Sales Offices <b>#43 Australia 2026</b></span>
+          <span class="tw-chip">RateMyAgent Agency of the Year <b>Traralgon and Morwell 2026</b></span>
+        </div>
+        <span class="strength-tag-grey">Market dominance · Community trust · Brand longevity</span>
+      </div>
+    </div>
+
+    <div class="strength-card">
+      <div class="strength-card-inner">
+        <span class="strength-icon">✦</span>
+        <div class="strength-title">Four agents each independently producing above $4M GCI</div>
+        <div class="strength-body">Matt Johnson ($7.34M), Matt Fava ($5.85M), Ben Britten ($5.03M) and Alan Whitty ($4.39M) are each producing at a level that would rank them at the top of most regional Victorian offices. At 32% top-agent dependency (Matt Johnson's share), concentration risk is moderate and the team structure creates the conditions for genuine, sustained scale that is not dependent on any single individual.</div>
+        <span class="strength-tag">Team depth · GCI distribution · Scale readiness</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- MOVEMENT 2: CONTEXT -->
+<div class="sec reveal">
+  <div class="sec-eye">Movement 2 · Context</div>
+  <div class="sec-title">Wilson Property's market at a glance</div>
+
+  <div class="gg">
+    <div class="gc bl">
+      <div class="gc-l">Office GCI</div>
+      <div class="gc-v">$22.7M</div>
+      <div class="gc-s">5 sales agents · $4.53M avg GCI per agent</div>
+      <span class="delta dp">Dominant independent · Latrobe Valley</span>
+    </div>
+    <div class="gc soft">
+      <div class="gc-l">Top agent dependency</div>
+      <div class="gc-v">32%</div>
+      <div class="gc-s">Matt Johnson share of total GCI</div>
+      <span class="delta dp">Manageable at team depth achieved</span>
+    </div>
+    <div class="gc acc">
+      <div class="gc-l">Lead over 2nd place</div>
+      <div class="gc-v">124%</div>
+      <div class="gc-s">vs First National Latrobe at $10.1M · nearest competitor total GCI</div>
+    </div>
+    <div class="gc gr">
+      <div class="gc-l">Review base</div>
+      <div class="gc-v">1,372</div>
+      <div class="gc-s">Agency REA reviews at 5.0 · the most credible social proof asset in the region</div>
+      <span class="delta dg">No competitor comes close</span>
+    </div>
+  </div>
+
+  <div class="tw">
+    <div class="scroll-hint">Swipe to see all columns</div>
+    <div class="ts">
+      <table>
+        <thead>
+          <tr><th>Agent</th><th>Office</th><th>Type</th><th>GCI</th><th>Sales</th><th>Median</th><th>DOM</th><th>GCI/sale</th></tr>
+        </thead>
+        <tbody>
+          <tr class="yr"><td><strong>Matt Johnson</strong><span class="yb">Wilson</span></td><td>Wilson Property RCI</td><td><span class="tb ti">Independent</span></td><td>$7,344,000</td><td>272</td><td>$540,000</td><td>54</td><td>$27,000</td></tr>
+          <tr class="yr"><td><strong>Matt Fava</strong><span class="yb">Wilson</span></td><td>Wilson Property RCI</td><td><span class="tb ti">Independent</span></td><td>$5,853,383</td><td>219</td><td>$534,556</td><td>43</td><td>$26,728</td></tr>
+          <tr class="yr"><td><strong>Ben Britten</strong><span class="yb">Wilson</span></td><td>Wilson Property RCI</td><td><span class="tb ti">Independent</span></td><td>$5,033,335</td><td>202</td><td>$498,350</td><td>44</td><td>$24,918</td></tr>
+          <tr class="yr"><td><strong>Alan Whitty</strong><span class="yb">Wilson</span></td><td>Wilson Property RCI</td><td><span class="tb ti">Independent</span></td><td>$4,394,250</td><td>162</td><td>$542,500</td><td>61</td><td>$27,125</td></tr>
+          <tr><td>Simon Burns</td><td>First National Latrobe</td><td><span class="tb tf">Franchise</span></td><td>$3,098,100</td><td>138</td><td>$449,000</td><td>82</td><td>$22,450</td></tr>
+          <tr><td>Rachel Buglisi</td><td>Area Specialist Latrobe Valley</td><td><span class="tb ti">Independent</span></td><td>$2,291,250</td><td>94</td><td>$487,500</td><td>67</td><td>$24,375</td></tr>
+          <tr><td>George Demetrios</td><td>Stockdale &amp; Leggo Traralgon</td><td><span class="tb tf">Franchise</span></td><td>$2,175,000</td><td>87</td><td>$500,000</td><td>59</td><td>$25,000</td></tr>
+          <tr><td>Jorjesen Demetrios</td><td>Stockdale &amp; Leggo Traralgon</td><td><span class="tb tf">Franchise</span></td><td>$2,165,800</td><td>91</td><td>$476,000</td><td>38</td><td>$23,800</td></tr>
+          <tr><td>Racquel Dickson</td><td>First National Latrobe</td><td><span class="tb tf">Franchise</span></td><td>$1,686,250</td><td>71</td><td>$475,000</td><td>89</td><td>$23,750</td></tr>
+          <tr><td>Colin Gooding</td><td>First National Latrobe</td><td><span class="tb tf">Franchise</span></td><td>$1,470,300</td><td>78</td><td>$377,000</td><td>110</td><td>$18,850</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="font-family:'Unbounded',sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);padding:0 0 8px 2px;margin-top:4px;">Latrobe Valley independent offices · Head-to-head</div>
+  <div class="tw">
+    <div class="scroll-hint">Swipe to see all columns</div>
+    <div class="ts">
+      <table>
+        <thead>
+          <tr><th>Office</th><th>Type</th><th>Agents</th><th>Total GCI</th><th>Avg GCI</th><th>Median</th><th>Top agent dep.</th></tr>
+        </thead>
+        <tbody>
+          <tr class="yr"><td><strong>Wilson Property RCI</strong><span class="yb">You</span></td><td><span class="tb ti">Independent</span></td><td>5</td><td>$22,664,368</td><td>$4.53M</td><td>$540k</td><td>Matt Johnson · 32%</td></tr>
+          <tr><td>Rachel Buglisi Area Specialist</td><td><span class="tb ti">Independent</span></td><td>2</td><td>$3,478,380</td><td>$1.74M</td><td>$488k</td><td>R. Buglisi · 66%</td></tr>
+          <tr><td>Kerrie Ford Property</td><td><span class="tb ti">Independent</span></td><td>1</td><td>$994,500</td><td>$994k</td><td>$585k</td><td>Kerrie Ford · 100%</td></tr>
+          <tr><td>One Agency Latrobe Valley</td><td><span class="tb ti">Independent</span></td><td>3</td><td>$2,711,650</td><td>$904k</td><td>$493k</td><td>A. Bloomfield · 47%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="font-family:'Unbounded',sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);padding:16px 0 8px 2px;">Latrobe Valley franchise offices · Scale context</div>
+  <div class="tw">
+    <div class="scroll-hint">Swipe to see all columns</div>
+    <div class="ts">
+      <table>
+        <thead>
+          <tr><th>Office</th><th>Agents</th><th>Total GCI</th><th>Avg GCI/agent</th><th>Median</th><th>Top agent dep.</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>First National Real Estate Latrobe</td><td>7</td><td>$10,136,450</td><td>$1.45M</td><td>$449k</td><td>S. Burns · 31%</td></tr>
+          <tr><td>Stockdale &amp; Leggo Traralgon</td><td>5</td><td>$6,030,300</td><td>$1.21M</td><td>$476k</td><td>G. Demetrios · 36%</td></tr>
+          <tr><td>Stockdale &amp; Leggo Latrobe Valley</td><td>8</td><td>$5,834,200</td><td>$729k</td><td>$407k</td><td>J. Demetrios · 36%</td></tr>
+          <tr><td>Danny Edebohls Property Sales Moe</td><td>4</td><td>$4,421,400</td><td>$1.11M</td><td>$435k</td><td>J. Cook · 31%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--muted);font-weight:300;padding:6px 2px 0;font-style:italic;line-height:1.5;">Wilson Property's avg GCI per sales agent ($4.53M) is more than 3x the franchise benchmark of $1.45M at First National Latrobe, the next largest office in the region. This reflects both dominant market share and a highly productive team operating well above the regional standard.</div>
+
+  <div class="vs" style="margin-top:16px;">
+    <div class="vc">
+      <div class="vh"><div class="vh-t pk">Wilson Property RCI</div></div>
+      <div class="vr"><span class="vm">Total GCI</span><span class="vv">$22,664,368</span></div>
+      <div class="vr"><span class="vm">Total sales</span><span class="vv">458</span></div>
+      <div class="vr"><span class="vm">Median sold price</span><span class="vv">$540,000</span></div>
+      <div class="vr"><span class="vm">Median DOM</span><span class="vv">97 days</span></div>
+      <div class="vr"><span class="vm">Avg GCI per agent</span><span class="vv">$4,533,000</span></div>
+      <div class="vr"><span class="vm">Top agent dependency</span><span class="vv">32% (Matt Johnson)</span></div>
+      <div class="vr"><span class="vm">REA agency reviews</span><span class="vv">1,372 at 5.0</span></div>
+    </div>
+    <div class="vc">
+      <div class="vh"><div class="vh-t bl">First National Latrobe (nearest franchise benchmark)</div></div>
+      <div class="vr"><span class="vm">Total GCI</span><span class="vv">$10,136,450</span></div>
+      <div class="vr"><span class="vm">Total sales</span><span class="vv">~457</span></div>
+      <div class="vr"><span class="vm">Median sold price</span><span class="vv">$449,000</span></div>
+      <div class="vr"><span class="vm">Median DOM</span><span class="vv">82 days (Simon Burns)</span></div>
+      <div class="vr"><span class="vm">Avg GCI per agent</span><span class="vv">$1,448,000</span></div>
+      <div class="vr"><span class="vm">Top agent dependency</span><span class="vv">31% (Simon Burns)</span></div>
+      <div class="vr"><span class="vm">Franchise structure</span><span class="vv">National network</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- MOVEMENT 3: THE GAP -->
+<div class="sec reveal">
+  <div class="sec-eye">Movement 3 · The Gap</div>
+  <div class="sec-title">What the data is telling us</div>
+
+  <div class="ic">
+    <div class="ic-head"><span class="ic-badge">Antimony Insight</span><span class="ic-sub">What we see that others miss</span></div>
+    <div class="ic-intro">Wilson Property RCI is the undisputed market leader in the Latrobe Valley. A $22.7M GCI lead over every competitor is not a recent result. It is 27 years of trust, consistency and community presence compounding into a structural advantage that no competitor has come close to displacing. The question is not whether the business is performing. It clearly is. The question is whether the brand, the digital infrastructure and the agent enablement systems around it are built to sustain that lead into the next decade, attract the next generation of high-performing agents, and make exceptional performance as visible upstream as it is celebrated by existing clients.</div>
+    <div class="ic-pillars">
+      <div class="pl ua">
+        <div class="pl-lbl" onclick="showTooltip('ua')"><span>★</span>Unfair Advantage<span class="info-dot">?</span></div>
+        <div class="pl-txt">1,372 reviews at 5.0 is an extraordinary body of social proof. Wilson Property's review base dwarfs every competitor in the Latrobe Valley and represents 27 years of client trust made visible. The unfair advantage is that no competitor can build this overnight. But social proof only works when it is visible at the right moment, to the right vendor, before they contact anyone. The question is whether the brand, the digital presence and the SEO infrastructure are converting this proof into inbound vendor enquiries at the top of the funnel.</div>
+      </div>
+      <div class="pl sb">
+        <div class="pl-lbl" onclick="showTooltip('sb')"><span>✦</span>Silver Bullet<span class="info-dot">?</span></div>
+        <div class="pl-txt">Matt Johnson ($7.34M, 272 sales, 2025 Top Agent), Matt Fava (278 reviews at 5.0, $5.85M) and Alan Whitty (2025 Top Agent, $4.39M) are each operating at a level that would justify a fully built personal brand ecosystem. Each agent has a distinct profile, a strong review base and a track record that deserves its own lead generation engine. Building out individual brand infrastructure for the top three agents would convert Wilson Property from a dominant agency into a team of dominant agents, each generating their own pipeline independently of the business's central brand.</div>
+      </div>
+      <div class="pl lf">
+        <div class="pl-lbl" onclick="showTooltip('lf')"><span>◎</span>Low-Hanging Fruit<span class="info-dot">?</span></div>
+        <div class="pl-txt">Wilson Property's awards recognition (REIA Finalist, REB #43, RateMyAgent City Winner) represents a significant credibility asset that most vendors researching agents in the Latrobe Valley will never see. This is a content and distribution problem. A deliberate content strategy built around the award recognition, the team's track record and the community involvement narrative would convert existing credibility into upstream vendor awareness before any competitor gets the appraisal call.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- MOVEMENT 4: THE RECOMMENDATION -->
+<div class="sec reveal">
+  <div class="sec-eye">Movement 4 · The Recommendation</div>
+  <div class="sec-title">What we would do for Wilson Property</div>
+
+  <div class="rec">
+    <div class="rec-head">
+      <span class="rec-badge">Our approach</span>
+      <span class="rec-head-title">Three priorities · One direction</span>
+    </div>
+    <div class="rec-intro">Based on what the data shows, we would focus on three things. Not simultaneously, in sequence, each one building on the last. The detail lives in the conversation, but the direction is clear.</div>
+    <div class="rec-items">
+      <div class="ri">
+        <div class="ri-top">
+          <div class="ri-num">1</div>
+          <div class="ri-title">Build the digital infrastructure that turns 1,372 reviews into upstream vendor enquiries</div>
+        </div>
+        <div class="ri-body">Wilson Property's review base is an extraordinary asset that is almost certainly not doing the upstream work it could. A vendor researching agents in Traralgon is making their shortlist before they contact anyone. A digital presence, SEO strategy and content system built around the review base, the award recognition and the community story would convert this proof into inbound enquiries rather than confirmation of a choice already made.</div>
+        <span class="ri-tag brand">Digital infrastructure</span>
+      </div>
+      <div class="ri">
+        <div class="ri-top">
+          <div class="ri-num">2</div>
+          <div class="ri-title">Activate Matt Johnson, Matt Fava and Alan Whitty as independent lead generators</div>
+        </div>
+        <div class="ri-body">The top three agents at Wilson Property are each operating at a level that deserves its own brand infrastructure. Matt Johnson has 272 sales and 2025 Top Agent status. Matt Fava has 278 reviews. Alan Whitty has dual Top Agent recognition. Dedicated profile pages, consistent listing campaign systems and personal content infrastructure for each agent would convert Wilson Property from a dominant agency into a team of dominant individuals. That is a fundamentally more defensible and scalable market position.</div>
+        <span class="ri-tag dom">Agent enablement</span>
+      </div>
+      <div class="ri">
+        <div class="ri-top">
+          <div class="ri-num">3</div>
+          <div class="ri-title">Make the award recognition visible before the appraisal conversation starts</div>
+        </div>
+        <div class="ri-body">REIA National Finalist. REB #43 in Australia. RateMyAgent Agency of the Year. These are credentials that most independent agencies in regional Victoria will never earn. The opportunity is to build the content and distribution strategy that puts this recognition in front of the right vendors at the moment they are forming their shortlist. Not as a boast, but as a signal of the standard they can expect when they choose Wilson Property.</div>
+        <span class="ri-tag scale">Content and channel growth</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- MOVEMENT 5: THE ASK -->
+<div class="sec reveal">
+  <div class="opp">
+    <div class="opp-stripe"></div>
+    <div class="opp-in">
+      <div class="opp-eye">Movement 5 · The Ask</div>
+      <div class="opp-h">The dominant independent in the Latrobe Valley. Does your brand infrastructure match it?</div>
+      <div class="opp-b">Wilson Property's $22.7M GCI is more than double the nearest competitor. The review base, the awards and the team depth are genuinely exceptional. Almost none of it is visible to a vendor researching agents online before they contact anyone. We have a specific point of view on what the brand and digital infrastructure needs to look like for Wilson Property to win the listing before the appraisal call, and to attract the next generation of high-performing agents who want to work for the best in the region. Thirty minutes with Carl. That is all it takes to share what we are seeing.</div>
+      <a href="https://calendar.app.google/Rnpfj7MjNFCfzB1a8" class="ctab">Book 30 minutes with Carl</a>
+      <a href="https://pitchdeck.hypermatic.com/slides/mn44gms53tpu9/?token=Ql5wQFBaMEl3QTN4MSU%3D&b=E87C9A&f=3C64B1&c=E87C9A&p=33&t=p&slide=25" class="ctag">View our work</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo"><svg width="514" height="118" viewBox="0 0 514 118" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M512.785 30.0918C513.159 30.0918 513.533 30.0918 514 30.0918C513.159 32.1477 512.411 34.1102 511.57 36.0727C503.346 56.0714 495.216 76.1635 486.899 96.1622C484.095 102.891 479.796 108.778 473.629 112.984C469.423 115.881 464.751 117.376 459.704 117.75C456.153 117.936 452.695 117.843 449.238 117.002C449.144 117.002 448.957 116.908 448.771 116.815C448.771 111.582 448.771 106.348 448.771 100.928C449.518 101.022 450.266 101.209 451.013 101.302C454.658 101.676 458.303 101.582 461.76 100.368C465.779 98.8723 467.835 95.6015 469.33 91.77C469.517 91.3962 469.236 90.8354 469.05 90.3682C462.695 75.4159 456.434 60.4636 450.079 45.4179C448.116 40.7453 446.154 36.0727 444.191 31.4001C444.004 31.0263 443.911 30.6525 443.724 30.1852C444.191 30.1852 444.472 30.0918 444.846 30.0918C450.733 30.0918 456.62 30.0918 462.508 30.0918C463.442 30.0918 463.723 30.4656 464.003 31.2132C469.05 43.9226 474.189 56.6321 479.329 69.2481C479.423 69.5284 479.516 69.7153 479.703 70.1826C479.89 69.6219 480.077 69.2481 480.264 68.8743C484.936 56.3517 489.515 43.7357 494.188 31.2132C494.468 30.3721 494.842 30.0918 495.777 30.0918C501.384 30.0918 507.084 30.0918 512.785 30.0918Z" fill="#3C64B1"/><path d="M445.033 54.2958C445.033 66.8183 445.033 79.2474 445.033 91.77C445.033 91.9569 445.033 92.1438 445.033 92.5176C438.771 92.5176 432.603 92.5176 426.249 92.5176C426.249 92.0503 426.155 91.5831 426.155 91.0223C426.155 79.995 426.249 68.8743 426.062 57.847C426.062 55.5107 425.688 52.9875 424.94 50.7446C423.352 46.1655 419.52 44.0161 414.661 44.0161C408.867 44.0161 405.222 48.128 404.381 52.9875C404.007 55.1369 403.727 57.3797 403.727 59.6225C403.633 70.0891 403.727 80.6492 403.727 91.1158C403.727 91.5831 403.727 91.9569 403.727 92.5176C403.26 92.5176 402.886 92.611 402.512 92.611C397.092 92.611 391.578 92.611 386.158 92.611C385.223 92.611 384.85 92.4241 384.85 91.3961C384.85 71.3975 384.85 51.4923 384.85 31.4936C384.85 30.4656 385.223 30.0918 386.251 30.1852C391.672 30.1852 397.092 30.1852 402.512 30.1852C403.54 30.1852 403.82 30.5591 403.727 31.4936C403.633 34.1102 403.54 36.8203 403.54 39.437C403.54 39.8108 403.54 40.1846 403.54 40.5584C403.633 40.5584 403.727 40.5584 403.82 40.6518C404.194 39.9042 404.474 39.1566 404.942 38.5025C408.493 32.4281 413.913 29.3442 420.829 29.0638C431.015 28.5031 439.519 34.1102 443.164 43.6423C444.565 46.9131 445.033 50.5577 445.033 54.2958Z" fill="#3C64B1"/><path d="M378.775 58.8758C379.243 65.5109 377.934 71.6787 374.757 77.4727C372.421 81.5846 369.337 85.1358 365.412 87.8459C360.552 91.3036 355.225 93.3595 349.431 94.1071C347.936 94.294 346.441 94.294 344.572 94.3875C334.573 94.2006 325.695 90.7429 318.686 82.8929C314.387 78.0334 311.677 72.3329 310.929 65.8847C309.714 55.9788 312.051 47.0074 318.966 39.4379C323.919 33.9242 330.087 30.373 337.376 28.9712C342.983 27.8498 348.684 27.8498 354.197 29.345C362.421 31.5879 369.056 36.2605 373.729 43.4563C376.719 48.1289 378.401 53.2687 378.775 58.8758ZM357.655 70.7442C360.552 64.5764 360.646 58.3151 357.655 52.1473C356.534 49.811 354.852 47.7551 352.515 46.3533C349.058 44.2973 345.32 43.8301 341.395 44.5777C339.058 45.045 336.909 46.0729 335.133 47.7551C331.395 51.3997 329.807 55.8853 329.713 61.5859C329.807 62.2401 329.807 63.455 329.993 64.6698C330.928 71.2115 335.414 77.5662 343.077 78.3138C348.964 79.0614 355.132 76.0709 357.655 70.7442Z" fill="#3C64B1"/><path d="M305.322 54.4825C305.416 66.8181 305.322 79.2472 305.322 91.5828C305.322 91.8632 305.322 92.1435 305.322 92.4239C299.061 92.4239 292.893 92.4239 286.538 92.4239C286.538 91.9566 286.538 91.4894 286.538 91.0221C286.538 79.9013 286.538 68.7806 286.538 57.5664C286.538 54.8563 286.258 52.1462 285.137 49.623C283.361 45.698 280.371 43.829 276.165 43.829C271.96 43.829 268.783 45.698 266.914 49.4361C265.605 52.1462 265.231 55.0432 265.231 58.0336C265.231 68.9675 265.231 79.8079 265.231 90.7418C265.231 91.209 265.231 91.6763 265.231 92.237C258.97 92.237 252.709 92.237 246.354 92.237C246.354 91.7697 246.354 91.3024 246.354 90.9286C246.354 79.621 246.354 68.2199 246.354 56.9122C246.354 53.7348 245.887 50.7444 244.018 48.0343C241.775 44.7635 238.598 43.7355 234.953 43.829C228.598 43.9224 225.141 48.5016 224.393 54.389C224.206 55.7908 224.113 57.1926 224.113 58.5944C224.113 69.3413 224.113 80.0883 224.113 90.8352C224.113 91.3025 224.113 91.7697 224.113 92.4239C217.758 92.4239 211.59 92.4239 205.329 92.4239C205.329 71.6776 205.329 50.9313 205.329 30.0916C211.497 30.0916 217.758 30.0916 224.019 30.0916C224.019 33.6427 224.019 37.1939 224.019 40.8385C227.851 32.5213 234.299 28.4094 243.457 28.8767C252.429 29.3439 258.783 33.9231 262.708 41.773C263.83 39.8105 264.671 37.9415 265.886 36.1659C268.783 32.1475 272.894 29.9981 277.754 29.157C282.146 28.4094 286.445 28.6898 290.65 30.185C295.043 31.7737 298.5 34.6707 301.023 38.5956C304.294 43.5486 305.322 48.8753 305.322 54.4825Z" fill="#3C64B1"/><path d="M188.227 0C195.142 0 199.815 5.32675 199.628 11.6815C199.722 18.0362 194.956 23.0826 188.134 22.9891C181.498 22.8957 176.732 18.1296 176.732 11.588C176.732 5.04639 181.592 0 188.227 0Z" fill="#3C64B1"/><path d="M197.572 30.0918C197.572 50.8381 197.572 71.5844 197.572 92.4241C191.311 92.4241 185.05 92.4241 178.788 92.4241C178.788 71.5844 178.788 50.8381 178.788 30.0918C185.05 30.0918 191.311 30.0918 197.572 30.0918Z" fill="#3C64B1"/><path d="M173.181 29.9975C173.181 34.9504 173.181 39.8099 173.181 44.7629C168.883 44.7629 164.584 44.7629 160.192 44.7629C160.192 45.1367 160.098 45.3236 160.098 45.6039C160.098 53.4539 160.098 61.3038 160.192 69.0603C160.192 73.6395 163.089 76.5365 167.761 76.6299C169.35 76.6299 170.939 76.5365 172.808 76.443C172.808 81.4894 172.808 86.4423 172.808 91.3953C172.808 91.6756 172.434 92.1429 172.153 92.1429C166.546 93.0774 160.939 93.6382 155.426 91.6757C149.258 89.5263 145.052 85.4144 142.903 79.1531C141.782 75.7889 141.501 72.3312 141.501 68.78C141.501 61.2104 141.501 53.6408 141.501 46.1646C141.501 45.6974 141.501 45.3236 141.501 44.6694C138.044 44.6694 134.586 44.6694 131.128 44.6694C131.128 39.623 131.128 34.857 131.128 29.904C134.586 29.904 137.95 29.904 141.501 29.904C141.501 24.9511 141.501 20.0916 141.501 15.1387C147.763 15.1387 153.93 15.1387 160.098 15.1387C160.098 19.9982 160.098 24.8576 160.098 29.8106C164.49 29.9975 168.789 29.9975 173.181 29.9975Z" fill="#3C64B1"/><path d="M128.418 54.295C128.511 66.7241 128.418 79.1532 128.418 91.6757C128.418 91.9561 128.418 92.143 128.324 92.5168C122.157 92.5168 115.895 92.5168 109.634 92.5168C109.634 91.9561 109.541 91.4888 109.541 90.9281C109.541 79.9008 109.541 68.967 109.541 58.0331C109.541 55.6034 109.447 53.0801 108.513 50.7438C106.644 46.2582 103.092 44.1088 98.233 44.1088C92.439 44.1088 88.8878 48.0338 87.9533 52.8933C87.486 55.0426 87.2991 57.192 87.2991 59.4349C87.2057 70.0884 87.2991 80.6484 87.2991 91.3019C87.2991 91.7692 87.2991 92.143 87.2991 92.6103C86.8319 92.6103 86.5515 92.7037 86.2712 92.7037C80.7575 92.7037 75.2439 92.7037 69.6368 92.7037C68.7022 92.7037 68.4219 92.4233 68.4219 91.4888C68.4219 71.4901 68.4219 51.4915 68.4219 31.4928C68.4219 30.4648 68.7957 30.1845 69.7302 30.1845C75.1504 30.1845 80.5706 30.1845 85.9908 30.1845C87.1122 30.1845 87.2991 30.5583 87.2991 31.5862C87.2057 34.2029 87.1122 36.8196 87.1122 39.4362C87.1122 39.81 87.1122 40.1838 87.1122 40.5576C87.2057 40.5576 87.2991 40.5576 87.3926 40.5576C87.7664 39.81 88.1402 39.0624 88.514 38.3148C92.9062 31.0255 100.195 27.8482 109.167 29.1565C118.886 30.6517 125.895 37.4737 127.764 47.1927C128.138 49.529 128.324 51.9587 128.418 54.295Z" fill="#3C64B1"/><path d="M65.338 77.9381C65.2446 79.0595 65.1511 80.181 65.0577 81.2089C64.8708 84.1994 64.7773 87.1898 64.4969 90.1803C64.4969 90.5541 64.1231 91.2083 63.8428 91.3017C60.6654 92.3297 57.3946 93.2642 53.9369 92.8904C49.0774 92.4231 45.6197 89.9 43.6572 85.5077C42.9096 83.919 42.4423 82.2369 41.7882 80.4613C41.5078 80.9286 41.3209 81.1155 41.134 81.3959C38.8912 86.6292 34.8727 89.9 29.6394 91.6755C22.9109 94.0118 16.0889 94.0118 9.45385 91.3017C1.51045 88.0309 -0.919296 80.7417 0.295577 73.5459C1.23009 68.0323 4.59436 64.2007 9.26695 61.3972C13.0985 59.0609 17.3973 57.6591 21.7895 57.0984C26.7424 56.5377 31.6954 56.1639 36.6483 55.6966C37.209 55.6032 37.8632 55.6032 38.4239 55.5097C38.7043 55.4162 39.0781 55.1359 39.0781 54.8556C39.1715 52.052 38.7977 49.3419 37.209 46.9122C34.9662 43.4544 29.4525 42.6134 25.9948 44.0151C22.5371 45.4169 20.855 48.0336 20.4812 51.6782C20.3877 52.2389 20.3877 52.6127 19.6401 52.6127C13.9395 52.5192 8.14553 52.4258 2.44497 52.4258C2.35152 52.4258 2.25806 52.3323 2.07116 52.3323C1.88426 49.9961 2.44497 47.7532 3.19258 45.6038C5.62233 38.7818 10.3884 34.0158 16.8365 31.0254C22.1633 28.5956 27.7704 28.0349 33.6579 28.5021C39.1715 28.9694 44.3114 30.5581 48.7971 34.0158C54.778 38.6884 57.4881 45.0431 57.675 52.4258C57.8619 58.0329 57.675 63.7335 57.7684 69.3406C57.7684 70.9293 57.8619 72.6114 58.3291 74.2001C59.4506 78.2185 61.2261 78.4054 63.8428 77.9381C64.4035 77.9381 64.7773 77.9381 65.338 77.9381ZM36.368 77.0036C38.9846 73.6393 39.5453 69.8078 39.1715 65.6025C38.5174 65.6025 37.9566 65.5091 37.3959 65.6025C34.4989 65.8829 31.5085 66.1632 28.6115 66.537C25.7145 66.9108 23.0044 67.8453 20.855 69.9947C18.0514 72.8917 18.5187 78.3119 21.9764 80.2744C23.2847 81.022 24.8734 81.3024 26.3686 81.3959C30.4805 81.6762 33.7513 80.181 36.368 77.0036Z" fill="#3C64B1"/></svg></div>
+      <div class="footer-tagline">Creative and Growth Studio</div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-contact">
+      <div class="footer-title">Account Director</div>
+      <div class="footer-name">Carl Nave</div>
+      <div class="footer-links">
+        <a href="tel:+61403163523" class="footer-link"><span class="footer-link-icon">&#9990;</span>0403 163 523</a>
+        <a href="mailto:carl@antimonystudio.com" class="footer-link"><span class="footer-link-icon">&#9993;</span>carl@antimonystudio.com</a>
+        <a href="https://www.antimonystudio.com" class="footer-link"><span class="footer-link-icon">&#8599;</span>antimonystudio.com</a>
+        <a href="https://calendar.app.google/Rnpfj7MjNFCfzB1a8" class="footer-link"><span class="footer-link-icon">&#9711;</span>Book a call</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOOLTIP OVERLAY -->
+<div class="tooltip-overlay" id="tooltipOverlay" onclick="hideTooltip(event)">
+  <div class="tooltip-box" id="tooltipBox">
+    <button class="tooltip-close" onclick="hideTooltip()">&times;</button>
+    <div class="tooltip-label" id="tooltipLabel"></div>
+    <div class="tooltip-title" id="tooltipTitle"></div>
+    <div class="tooltip-body" id="tooltipBody"></div>
+  </div>
+</div>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}})},{threshold:0.06});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const tooltips={
+  ua:{
+    labelClass:'ua',
+    label:'Unfair Advantage',
+    title:'What Wilson Property has that no competitor can replicate',
+    body:'An Unfair Advantage is something genuinely difficult or impossible for competitors to copy. For Wilson Property, it is a 27-year body of trust made visible in 1,372 reviews at 5.0 and a community presence that runs through sporting clubs, local charities and four generations of the Wilson family in Traralgon. No franchise arrival or high-growth independent can manufacture this. The question is whether it is being used as aggressively upstream as it should be, to reach vendors before they contact anyone.'
+  },
+  sb:{
+    labelClass:'sb',
+    label:'Silver Bullet',
+    title:'The one thing that could change everything',
+    body:'A Silver Bullet is the single highest-leverage action available right now. For Wilson Property, it is building personal brand infrastructure for Matt Johnson, Matt Fava and Alan Whitty that is equivalent to what the agency has collectively. Matt Johnson has 272 sales and 2025 Top Agent status. Matt Fava has 278 reviews. Alan Whitty has dual Top Agent recognition. Each of these agents is operating at a level that deserves its own lead generation engine. Building that infrastructure transforms Wilson Property from a dominant agency into a team of dominant individuals, each independently attracting vendor enquiries before the appraisal call.'
+  },
+  lf:{
+    labelClass:'lf',
+    label:'Low-Hanging Fruit',
+    title:'What can change quickly, without a long build',
+    body:'Low-Hanging Fruit is the fast win. For Wilson Property, it is activating the award recognition that most vendors will never see. REIA National Finalist, REB #43 in Australia and RateMyAgent Agency of the Year are credentials almost no regional independent has earned. A content strategy built around this recognition, distributed through the channels where vendors research agents, would convert existing credibility into upstream vendor awareness within weeks. The work is already done. It just needs to be made visible.'
+  }
+};
+
+function showTooltip(type){
+  const t=tooltips[type];
+  document.getElementById('tooltipLabel').className='tooltip-label '+t.labelClass;
+  document.getElementById('tooltipLabel').textContent=t.label;
+  document.getElementById('tooltipTitle').textContent=t.title;
+  document.getElementById('tooltipBody').textContent=t.body;
+  document.getElementById('tooltipOverlay').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+
+function hideTooltip(e){
+  if(!e||e.target===document.getElementById('tooltipOverlay')||e.target.classList.contains('tooltip-close')){
+    document.getElementById('tooltipOverlay').classList.remove('active');
+    document.body.style.overflow='';
+  }
+}
+</script>
+</body>
+</html>
